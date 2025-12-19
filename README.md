@@ -245,21 +245,15 @@ Emoji represents the user next to their comment
 Frontend
 React Native
 
-
 Expo CLI
-
 
 Expo Router
 
-
 React Navigation
-
 
 React Query
 
-
 Axios
-
 
 Backend
 Node.js
@@ -267,13 +261,8 @@ Node.js
 
 Express.js
 
-
 Sequelize ORM
-
-
 JWT Authentication
-
-
 
 7. 🧱 Application Architecture and File Structure
 The project follows a client-server architecture with a clear separation between frontend and backend.
@@ -304,7 +293,7 @@ ashbanlik-app/
 │   │   │   └── queries.js
 │   │   └── reviews/
 │   │       └── queries.js
-│   │
+│   │    
 │   ├── assets/
 │   │   │   └── images/
 │   │
