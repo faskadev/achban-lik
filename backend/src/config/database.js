@@ -1,4 +1,6 @@
-const { Sequelize } = require("sequelize");
+import { Sequelize } from "sequelize";
+
+const dialect = process.env.DB_DIALECT || (process.env.DB_PORT === "3306" ? "mysql" : "postgres");
 
 const sequelize = new Sequelize(
   process.env.DB_NAME,
@@ -6,9 +8,10 @@ const sequelize = new Sequelize(
   process.env.DB_PASSWORD,
   {
     host: process.env.DB_HOST,
-    dialect: "postgres",
+    port: process.env.DB_PORT ? parseInt(process.env.DB_PORT, 10) : undefined,
+    dialect,
     logging: false,
   }
 );
 
-module.exports = sequelize;
+export default sequelize;

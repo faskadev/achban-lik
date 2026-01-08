@@ -1,9 +1,11 @@
-require("dotenv").config();
+import "dotenv/config";
+import app from "./src/app.js";
+import { sequelize } from "./src/models/index.js";
 
-const app = require("./src/app");
+const PORT = process.env.PORT || 5000;
 
-const PORT = 5000;
-
-app.listen(PORT, () => {
-  console.log(`🚀 Server running on port ${PORT}`);
+sequelize.sync().then(() => {
+  app.listen(PORT, () =>
+    console.log(`🚀 Server running on port ${PORT}`)
+  );
 });
